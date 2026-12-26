@@ -4,6 +4,8 @@
 
 Minimal WSGI LLM gateway: OpenAI-compatible chat endpoint over injected providers, hashed virtual keys, per-key model lists, rate and monthly token caps, content-free audit events.
 
+The only provider included is `FakeProvider`, for tests: write a `ProviderPort` adapter for each real provider you use.
+
 ## Problem & Solution
 
 Teams that share one provider account hand the real API key to every script and service, then cannot cap spend per consumer, revoke one user or see who used which model. Full gateways are heavy services with databases. This library is a small WSGI app that issues virtual keys, enforces per-key limits in process and routes requests to injected provider adapters.
