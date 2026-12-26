@@ -11,7 +11,7 @@
 | mypy (strict) | Catches type errors before release; the package ships `py.typed`. |
 | pytest + pytest-cov | De facto standard test runner with branch coverage. |
 | gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| GitHub Actions | Thin CI wrapper over the local gates. |
 
 ## Discarded
 
