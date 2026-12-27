@@ -39,7 +39,7 @@ class OpenAICompatibleProvider:
         max_response_bytes: Largest accepted reply.
 
     Raises:
-        GatewayError: ``invalid_config`` for an unsafe URL or an empty key.
+        GatewayError: ``invalid_config`` for an unsafe URL or a malformed key.
     """
 
     def __init__(
@@ -55,8 +55,9 @@ class OpenAICompatibleProvider:
         secure = parts.scheme == "https" or (parts.scheme == "http" and parts.hostname in _LOOPBACK)
         if not secure or not parts.hostname:
             raise GatewayError("invalid_config", "base_url must be https, or http on loopback")
-        if not api_key:
-            raise GatewayError("invalid_config", "api_key must not be empty")
+        # http.client would otherwise raise an error that quotes the whole header.
+        if not api_key or any(not "!" <= char <= "~" for char in api_key):
+            raise GatewayError("invalid_config", "api_key is empty or has invalid characters")
         self._url = f"{base_url.rstrip('/')}/chat/completions"
         self._api_key = api_key
         self._timeout = timeout

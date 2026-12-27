@@ -130,3 +130,13 @@ def test_unsafe_base_url_is_refused(url: str) -> None:
 
 def test_repr_hides_the_key() -> None:
     assert API_KEY not in repr(OpenAICompatibleProvider("https://api.example.com/v1", API_KEY))
+
+
+@pytest.mark.parametrize(
+    "key", ["sk-secret\n", "sk-secret\r\nX-Evil: 1", "sk-secret\x00", "sk-señal"]
+)
+def test_key_with_invalid_header_characters_is_refused_without_showing_it(key: str) -> None:
+    with pytest.raises(GatewayError) as caught:
+        OpenAICompatibleProvider("https://example.invalid/v1", key)
+    assert caught.value.code == "invalid_config"
+    assert "sk-" not in "".join(traceback.format_exception(caught.value))
