@@ -9,5 +9,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `llm_gateway_lite.openai_compatible.OpenAICompatibleProvider` for OpenAI-compatible HTTP endpoints, tested against a local HTTP server. No adapters for other API shapes; no streaming.
 - Implement minimal WSGI LLM gateway with hashed virtual keys, rate limiting, and provider routing.
 - Initial project structure from the factory utility template.

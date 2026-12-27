@@ -4,7 +4,7 @@
 
 Minimal WSGI LLM gateway: OpenAI-compatible chat endpoint over injected providers, hashed virtual keys, per-key model lists, rate and monthly token caps, content-free audit events.
 
-The only provider included is `FakeProvider`, for tests: write a `ProviderPort` adapter for each real provider you use.
+One real adapter is included, `llm_gateway_lite.openai_compatible.OpenAICompatibleProvider` (non-streaming chat completions, tested against a local server, not against a vendor). `FakeProvider` is for tests. Other API shapes need your own `ProviderPort`: see [docs/ADAPTERS.md](docs/ADAPTERS.md).
 
 ## Problem & Solution
 
